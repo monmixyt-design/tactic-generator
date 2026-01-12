@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Карта миссий</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="user-panel">
+        👤 {{ session.get('user_name') }} | <a href="/logout" style="color: #e74c3c; text-decoration: none;">Выйти</a>
+    </div>
+
+    <div class="container">
+        <h1 style="font-size: 3em; letter-spacing: 5px;">⚔️ ГЕНЕРАТОР ТАКТИК</h1>
+        <p style="color: #bdc3c7; margin-bottom: 40px;">Пройдите уровни, чтобы открыть финальную битву</p>
+
+        <div class="levels-grid">
+            {% for s in scenarios %}
+                {% set level_num = loop.index %}
+                {% if level_num <= unlocked %}
+                    <div class="level-card {{ 'final-boss' if level_num == 10 }}">
+                        <a href="/level/{{ loop.index0 }}">{{ level_num }}</a>
+                    </div>
+                {% else %}
+                    <div class="level-card locked {{ 'final-boss' if level_num == 10 }}">
+                        <span>🔒</span>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+        
+        <br><br>
+        <a href="/leaderboard" class="btn-link" style="background: none; border-bottom: 1px dashed #7f8c8d; padding: 5px; color: #ffffff;">🏆 ТАБЛИЦА ЛИДЕРОВ</a>
+    </div>
+</body>
+</html>

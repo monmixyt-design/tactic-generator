@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Итоги сражения</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="game-box {{ 'win-box' if is_win else 'loss-box' }}" style="max-width: 700px;">
+            <p class="result-subtitle">{{ title }}</p>
+            <h1 class="result-status">{% if is_win %}ТРИУМФ{% else %}ПРОВАЛ{% endif %}</h1>
+            
+            <div class="story-container">
+                <p class="story-text">
+                    "{{ msg }}"
+                </p>
+            </div>
+
+            <p class="score-text">Эффективность стратегии: <span>{{ score }}%</span></p>
+            
+            <hr>
+            
+            <a href="/" class="btn-link">ВЕРНУТЬСЯ НА КАРТУ МИРА</a>
+        </div>
+    </div>
+</body>
+</html>

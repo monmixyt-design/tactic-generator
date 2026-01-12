@@ -1,0 +1,128 @@
+body {
+    background-color: #1a1c1a;
+    color: #ecf0f1;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container { text-align: center; width: 100%; padding: 20px; }
+
+.game-box {
+    background-color: #242b24;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    display: inline-block;
+    min-width: 450px;
+    border: 1px solid #3d4f3d;
+}
+
+.game-input {
+    width: 100%;
+    height: 60px;
+    background-color: #1a1f1a;
+    border: 2px solid #2d5a27;
+    border-radius: 8px;
+    color: #ecf0f1;
+    font-size: 18px;
+    padding: 0 20px;
+    box-sizing: border-box;
+    outline: none;
+    text-align: center;
+}
+
+button, .btn-link {
+    background-color: #2d5a27;
+    color: #ffffff !important;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-transform: uppercase;
+}
+
+button:hover, .btn-link:hover {
+    background-color: #3e7a36;
+    transform: translateY(-2px);
+    color: #ffffff !important;
+}
+
+/* СЕТКА УРОВНЕЙ */
+.levels-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    max-width: 500px;
+    margin: 30px auto;
+}
+
+.level-card {
+    aspect-ratio: 1/1;
+    background: #1e261e;
+    border: 2px solid #2d5a27;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.level-card a {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.level-card:hover:not(.locked) {
+    background: #2d5a27;
+    transform: scale(1.05);
+}
+
+/* ЗАБЛОКИРОВАННЫЙ УРОВЕНЬ */
+.level-card.locked {
+    background: #151a15;
+    border-color: #222;
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.level-card.locked span {
+    font-size: 20px;
+}
+
+/* 10 УРОВЕНЬ - СЕКРЕТНЫЙ/ФИНАЛЬНЫЙ */
+.level-card.final-boss {
+    border: 2px solid #f1c40f; /* Золотая рамка */
+    box-shadow: 0 0 15px rgba(241, 196, 15, 0.3);
+}
+
+.level-card.final-boss:hover {
+    background: #f1c40f;
+}
+
+.level-card.final-boss:hover a {
+    color: #1a1c1a;
+}
+
+/* ОСТАЛЬНЫЕ СТИЛИ (Результат) */
+.result-status { font-size: 3.5em; margin: 15px 0; color: #ffffff !important; font-weight: 900; }
+.story-container { background: rgba(0,0,0,0.2); padding: 30px; border-radius: 12px; margin: 25px 0; }
+.story-text { font-size: 1.5em; line-height: 1.5; color: #f1f1f1; margin: 0; }
+.win-box .story-container { border-left: 5px solid #f1c40f; }
+.loss-box .story-container { border-left: 5px solid #e74c3c; }
+.user-panel { position: fixed; top: 20px; right: 20px; background: rgba(30, 40, 30, 0.9); padding: 10px 20px; border-radius: 20px; border: 1px solid #2d5a27; }

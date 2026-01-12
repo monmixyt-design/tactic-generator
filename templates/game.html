@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>{{ scenario.title }}</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="game-box" style="max-width: 600px;">
+            <h2 style="color: #2d5a27; margin-bottom: 10px;">{{ scenario.title }}</h2>
+            <p style="font-style: italic; color: #bdc3c7; margin-bottom: 15px; font-size: 0.95em;">
+                {{ scenario.desc }}
+            </p>
+
+            <div id="hint-container" style="margin-bottom: 20px; min-height: 40px;">
+                <a href="javascript:void(0)" onclick="showHint()" id="hint-link" style="color: #f1c40f; text-decoration: none; font-size: 0.85em; border-bottom: 1px dotted;">💡 Спросить совета у военного советника</a>
+                <p id="hint-text" style="display: none; color: #f1c40f; font-size: 0.9em; margin-top: 5px; padding: 8px; border: 1px dashed #f1c40f; border-radius: 5px; background: rgba(241, 196, 15, 0.05);">
+                    {{ scenario.hint }}
+                </p>
+            </div>
+            
+            <form action="/play" method="POST">
+                <input type="hidden" name="scenario_id" value="{{ scen_id }}">
+                <input 
+                    type="text" 
+                    name="tactic" 
+                    class="game-input" 
+                    placeholder="Ваш приказ..." 
+                    required 
+                    autocomplete="off"
+                    autofocus
+                >
+                <br><br>
+                <button type="submit">ОТПРАВИТЬ ПРИКАЗ</button>
+            </form>
+            
+            <br>
+            <a href="/" style="color: #7f8c8d; text-decoration: none; font-size: 13px;">← Назад к карте</a>
+        </div>
+    </div>
+
+    <script>
+        function showHint() {
+            document.getElementById('hint-text').style.display = 'block';
+            document.getElementById('hint-link').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
